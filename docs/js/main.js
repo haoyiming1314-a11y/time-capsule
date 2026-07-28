@@ -1,3 +1,43 @@
+// 滚动动画
+function initScrollAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  });
+
+  document.querySelectorAll('.feature-card, .screenshot-item, .download-card').forEach(el => {
+    el.classList.add('fade-in-up');
+    observer.observe(el);
+  });
+}
+
+// 生成二维码
+function initQRCode() {
+  const qrcodeElement = document.getElementById('qrcode');
+  if (qrcodeElement && typeof QRCode !== 'undefined') {
+    const downloadUrl = window.location.origin + window.location.pathname.replace(/[^/]*$/, '') + 'downloads/time-capsule.apk';
+    new QRCode(qrcodeElement, {
+      text: downloadUrl,
+      width: 200,
+      height: 200,
+      colorDark: '#5D4E37',
+      colorLight: '#FDF8F3',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  }
+}
+
+// 页面加载完成后初始化
+window.addEventListener('load', () => {
+  initScrollAnimations();
+  initQRCode();
+});
 // 导航栏滚动效果
 const navbar = document.querySelector('.navbar');
 let lastScrollY = 0;
