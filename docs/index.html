@@ -265,13 +265,13 @@
             所有数据本地存储，安全私密，完全免费。
           </p>
           <div class="download-buttons">
-            <div class="download-btn android">
+                        <a href="downloads/time-capsule.apk" class="download-btn android" download>
               <span class="dl-icon">🤖</span>
               <div class="dl-text">
                 <span class="dl-label">下载</span>
                 <span class="dl-platform">Android 版</span>
               </div>
-            </div>
+            </a>
             <div class="download-btn ios">
               <span class="dl-icon">🍎</span>
               <div class="dl-text">
@@ -285,21 +285,9 @@
             100% 本地存储 · 无需联网 · 完全免费
           </div>
         </div>
-        <div class="download-qr">
+                <div class="download-qr">
           <div class="qr-box">
-            <div class="qr-pattern">
-              <div class="qr-square top-left"></div>
-              <div class="qr-square top-right"></div>
-              <div class="qr-square bottom-left"></div>
-              <div class="qr-dots">
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span>
-              </div>
-              <div class="qr-center-icon">💊</div>
-            </div>
+            <div id="qrcode" class="qr-code-real"></div>
             <p class="qr-text">扫码下载APP</p>
           </div>
         </div>
@@ -345,6 +333,7 @@
     </div>
   </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
