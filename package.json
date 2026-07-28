@@ -1,0 +1,8 @@
+{
+  "name": "time-capsule",
+  "version": "1.0.0",
+  "description": "时间胶囊 - 封存此刻，寄往未来",
+  "main": "main.js",
+  "dependencies": {},
+  "devDependencies": {}
+}

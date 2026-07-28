@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>时间胶囊图标</title>
+<style>
+  body {
+    margin: 0;
+    padding: 40px;
+    background: #f5f0eb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .icon-preview {
+    width: 512px;
+    height: 512px;
+    border-radius: 120px;
+    background: linear-gradient(145deg, #f8f2ec 0%, #f0e8e0 100%);
+    box-shadow: 0 20px 60px rgba(180, 160, 140, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-preview svg {
+    width: 300px;
+    height: 300px;
+    transform: rotate(-35deg);
+  }
+  .info {
+    color: #999;
+    font-size: 14px;
+  }
+  .size-options {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+  }
+  .size-btn {
+    padding: 10px 24px;
+    background: #d9c7b8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .size-btn:hover {
+    background: #c9b7a8;
+  }
+</style>
+</head>
+<body>
+  <h2 style="color:#666;margin:0;">时间胶囊 App 图标</h2>
+  <div class="icon-preview" id="iconBox">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#e8d5c4"/>
+          <stop offset="50%" style="stop-color:#d4b896"/>
+          <stop offset="100%" style="stop-color:#b8956a"/>
+        </linearGradient>
+        <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#fff8f0"/>
+          <stop offset="50%" style="stop-color:#f5e8d8"/>
+          <stop offset="100%" style="stop-color:#e8d5c0"/>
+        </linearGradient>
+        <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.9"/>
+          <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0"/>
+        </linearGradient>
+      </defs>
+      
+      <!-- 胶囊下半部分（棕色盖） -->
+      <path d="M 60 110 Q 60 140 100 140 Q 140 140 140 110 L 140 100 L 60 100 Z" 
+            fill="url(#capGrad)" 
+            stroke="#b8956a" 
+            stroke-width="2"/>
+      
+      <!-- 胶囊上半部分（白色身体） -->
+      <path d="M 60 100 L 60 90 Q 60 60 100 60 Q 140 60 140 90 L 140 100 Z" 
+            fill="url(#bodyGrad)" 
+            stroke="#c9b8a8" 
+            stroke-width="2"/>
+      
+      <!-- 高光（下半部分） -->
+      <ellipse cx="85" cy="115" rx="8" ry="20" fill="url(#shine)" transform="rotate(-30 85 115)"/>
+      
+      <!-- 高光（上半部分） -->
+      <ellipse cx="115" cy="75" rx="12" ry="25" fill="url(#shine)" transform="rotate(-30 115 75)"/>
+      
+      <!-- 小点点装饰 -->
+      <circle cx="90" cy="90" r="3" fill="#b8956a" opacity="0.6"/>
+      <circle cx="105" cy="85" r="2.5" fill="#b8956a" opacity="0.5"/>
+      <circle cx="120" cy="120" r="2" fill="#b8956a" opacity="0.4"/>
+      <circle cx="128" cy="130" r="2.5" fill="#b8956a" opacity="0.5"/>
+      <circle cx="135" cy="140" r="2" fill="#b8956a" opacity="0.4"/>
+      
+      <!-- 小爱心 -->
+      <path d="M 120 95 C 120 92 117 90 115 92 C 113 90 110 92 110 95 C 110 99 115 103 115 103 C 115 103 120 99 120 95 Z" 
+            fill="#b8956a" opacity="0.7"/>
+      
+      <!-- 小点点 -->
+      <circle cx="80" cy="130" r="2" fill="#ffffff" opacity="0.6"/>
+    </svg>
+  </div>
+  
+  <div class="size-options">
+    <button class="size-btn" onclick="downloadIcon(512)">下载 512×512</button>
+    <button class="size-btn" onclick="downloadIcon(1024)">下载 1024×1024</button>
+    <button class="size-btn" onclick="downloadIcon(192)">下载 192×192</button>
+  </div>
+  
+  <p class="info">点击按钮可下载对应尺寸的 PNG 图标，用于 HBuilderX 的 App 图标配置</p>
+
+<script>
+function downloadIcon(size) {
+  const svg = document.querySelector('#iconBox svg')
+  const svgData = new XMLSerializer().serializeToString(svg)
+  const canvas = document.createElement('canvas')
+  const ctx = canvas.getContext('2d')
+  const img = new Image()
+  
+  canvas.width = size
+  canvas.height = size
+  
+  img.onload = function() {
+    // 绘制圆角矩形背景
+    const radius = size * 0.23
+    ctx.fillStyle = '#f5ede5'
+    ctx.beginPath()
+    ctx.moveTo(radius, 0)
+    ctx.lineTo(size - radius, 0)
+    ctx.quadraticCurveTo(size, 0, size, radius)
+    ctx.lineTo(size, size - radius)
+    ctx.quadraticCurveTo(size, size, size - radius, size)
+    ctx.lineTo(radius, size)
+    ctx.quadraticCurveTo(0, size, 0, size - radius)
+    ctx.lineTo(0, radius)
+    ctx.quadraticCurveTo(0, 0, radius, 0)
+    ctx.closePath()
+    ctx.fill()
+    
+    // 绘制胶囊图标（旋转-35度）
+    ctx.save()
+    ctx.translate(size / 2, size / 2)
+    ctx.rotate(-35 * Math.PI / 180)
+    const iconSize = size * 0.58
+    ctx.drawImage(img, -iconSize / 2, -iconSize / 2, iconSize, iconSize)
+    ctx.restore()
+    
+    // 下载
+    const link = document.createElement('a')
+    link.download = `app-icon-${size}.png`
+    link.href = canvas.toDataURL('image/png')
+    link.click()
+  }
+  
+  img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)))
+}
+</script>
+</body>
+</html>
